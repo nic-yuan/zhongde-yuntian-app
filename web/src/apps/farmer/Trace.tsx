@@ -110,6 +110,51 @@ export default function Trace() {
               </div>
             </div>
           </Card>
+
+          {/* S2：消费者扫码能看到这块地最近做过什么（施肥/打药/灌溉 + 照片） */}
+          <Card
+            title="农事记录"
+            extra={<span className="text-xs text-[var(--zy-ink)]/55">扫码可见，照片可放大</span>}
+          >
+            {((data.farm_logs as Record<string, unknown>[] | undefined) ?? []).length === 0 ? (
+              <Empty text="这块地还没有农事记录。农户在「农事记录」页拍张照记一条，这里就会出现。" />
+            ) : (
+              <div className="space-y-3">
+                {((data.farm_logs as Record<string, unknown>[]) ?? []).map((log, index) => (
+                  <div
+                    key={String(log.id ?? index)}
+                    className="flex gap-3 rounded-xl border border-[var(--zy-ink)]/10 bg-white/50 p-3"
+                  >
+                    {log.photo_path ? (
+                      <a href={String(log.photo_path)} target="_blank" rel="noreferrer" className="shrink-0">
+                        <img
+                          src={String(log.photo_path)}
+                          alt={String(log.log_type_label ?? "农事")}
+                          className="h-20 w-20 rounded-lg object-cover"
+                        />
+                      </a>
+                    ) : (
+                      <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-lg bg-[var(--zy-ink)]/5 text-xs text-[var(--zy-ink)]/35">
+                        无照片
+                      </div>
+                    )}
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--zy-ink)]/55">
+                        <span className="rounded bg-[var(--zy-leaf)]/12 px-2 py-0.5 text-[var(--zy-leaf)]">
+                          {String(log.log_type_label ?? log.log_type ?? "农事")}
+                        </span>
+                        <span>{String(log.occurred_at ?? "")}</span>
+                        {log.actor ? <span>· {String(log.actor)}</span> : null}
+                      </div>
+                      <p className="mt-1 text-sm leading-6 text-[var(--zy-ink)]/80">
+                        {String(log.note ?? "（未填写备注）")}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </Card>
         </>
       )}
     </div>

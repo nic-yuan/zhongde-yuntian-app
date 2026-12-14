@@ -114,8 +114,20 @@ export interface ComplianceResult {
   checked_at?: string;
 }
 
-export interface Certificate {
+export interface FarmLog {
   id: string;
+  farm_id: string;
+  batch_id: string | null;
+  log_type: string;
+  log_type_label: string;
+  note: string | null;
+  photo_path: string | null;
+  occurred_at: string;
+  actor: string | null;
+  created_at: string;
+}
+
+export interface Certificate {  id: string;
   farm_id: string;
   cert_type: string;
   cert_no: string | null;
@@ -156,13 +168,28 @@ export const api = {
       { method: "POST", body: JSON.stringify({ confirm: confirm ?? {} }) },
     ),
 
-  complianceCheck: (text: string, farmId?: string) =>
-    req<ComplianceResult>("/compliance/check", {
+  complianceCheck: (text: string, farmId?: string) =>    req<ComplianceResult>("/compliance/check", {
       method: "POST",
       body: JSON.stringify({ text, farm_id: farmId }),
     }),
   certificates: (farmId?: string) =>
     req<Certificate[]>(`/certificates${farmId ? `?farm_id=${encodeURIComponent(farmId)}` : ""}`),
+
+  // S2 农事记录
+  farmLogs: (farmId: string) => req<FarmLog[]>(`/farms/${farmId}/logs`),
+  farmLogSummary: (farmId: string) =>
+    req<{ farm_id: string; total: number; by_type: Record<string, number>; labels: Record<string, string>; last_at: string | null }>(
+      `/farms/${farmId}/logs/summary`,
+    ),
+  createFarmLog: async (farmId: string, form: FormData): Promise<FarmLog> => {
+    const res = await fetch(`${BASE}/farms/${farmId}/logs`, { method: "POST", body: form });
+    if (!res.ok) {
+      const body = await res.json().catch(() => ({}));
+      const message = body?.detail?.message ?? body?.detail ?? res.statusText;
+      throw new Error(typeof message === "string" ? message : JSON.stringify(message));
+    }
+    return res.json() as Promise<FarmLog>;
+  },
 
   qcInspect: (body: Record<string, unknown>) =>
     req<{ grade: string; items: QcItem[]; reject_reasons: string[] }>("/ops/qc/inspect", {

@@ -1,6 +1,7 @@
 import { ComponentType, useState } from "react";
 import Dashboard from "./apps/farmer/Dashboard";
 import FarmProfile from "./apps/farmer/FarmProfile";
+import FarmLogPage from "./apps/farmer/FarmLog";
 import FarmSite from "./apps/farmer/FarmSite";
 import Listings from "./apps/farmer/Listings";
 import ContentStudio from "./apps/farmer/ContentStudio";
@@ -17,6 +18,7 @@ type Role = "farmer" | "platform";
 const PAGES: Record<string, ComponentType> = {
   dashboard: Dashboard,
   farm: FarmProfile,
+  farmlog: FarmLogPage,
   site: FarmSite,
   listings: Listings,
   content: ContentStudio,
@@ -34,6 +36,7 @@ const ROLES: Record<Role, { label: string; pages: { key: string; label: string; 
     pages: [
       { key: "dashboard", label: "今日经营", hint: "该做什么" },
       { key: "farm", label: "我的农场", hint: "建档与积温" },
+      { key: "farmlog", label: "农事记录", hint: "拍照留痕" },
       { key: "site", label: "农场主页", hint: "模板上线" },
       { key: "listings", label: "商品上架", hint: "批量生成" },
       { key: "content", label: "内容工坊", hint: "七天选题" },
