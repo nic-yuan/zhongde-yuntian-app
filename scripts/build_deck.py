@@ -171,13 +171,16 @@ def build() -> Path:
     _tx(s, MARGIN, Inches(3.15), Inches(9.4), Inches(1.1),
         "把一个不会经营的人，\n变成会卖货的新农人", size=24, color=MUTED, spacing=1.35)
     _rule(s, Inches(4.62))
-    _tx(s, MARGIN, Inches(4.92), Inches(6.4), Inches(1.3),
+    _tx(s, MARGIN, Inches(4.92), Inches(6.6), Inches(1.5),
         "命题方：众得园\n"
         "AI 新农人数字农场与农产品产销智能运营系统\n"
         "路演：2026 年 12 月 25–26 日 · 海口 Opiece OPC 社区",
         size=12, color=MUTED, spacing=1.5)
-    _tx(s, MARGIN, Inches(6.45), BODY_W, Inches(0.4),
-        "可运行作品：https://zhongde-yuntian.onrender.com", size=12, color=BRICK)
+    _tx(s, MARGIN, Inches(6.32), BODY_W, Inches(0.34),
+        "参赛人 袁文同　｜　赛题序号 7　｜　v1.0　｜　18001067587　｜　356830175@qq.com",
+        size=10.5, color=MUTED)
+    _tx(s, MARGIN, Inches(6.68), BODY_W, Inches(0.34),
+        "可运行作品：https://zhongde-yuntian.onrender.com", size=11, color=BRICK)
     _page(s, 1, TOTAL)
 
     # ---------- 2 场景理解：一个人 ----------
@@ -320,12 +323,12 @@ def build() -> Path:
             no=16, total=TOTAL)
 
     # ---------- 15 团队 ----------
-    content(prs, "15 · 团队", "团队构成",
-            ["负责人：＿＿＿＿　需求定义、产品设计、路演",
-             "后端：＿＿＿＿　领域模型、确定性链路、合规引擎",
-             "前端：＿＿＿＿　双端界面、交互实现",
-             "AI 工程：＿＿＿＿　受限提示词、数字白名单、评测"],
-            note="（请在提交前补充成员姓名与单位，团队构成是路演 8 分钟陈述的四项内容之一。）",
+    content(prs, "15 · 团队", "参赛人",
+            ["袁文同　｜　赛题序号 7　｜　版本 v1.0",
+             "承担：需求定义、产品设计、后端工程（领域模型 / 确定性链路 / 合规引擎与自进化）",
+             "承担：AI 工程（受限提示词 / 数字白名单）、前端实现、路演陈述",
+             "电话 18001067587　｜　邮箱 356830175@qq.com"],
+            note="材料与代码由参赛人独立完成；用到的开源组件与许可已在项目说明书第五章逐条标注。",
             no=16, total=TOTAL)
 
     # ---------- 16 结语 ----------
