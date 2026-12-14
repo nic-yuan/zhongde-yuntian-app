@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import shutil
 import sys
 import uuid
 from datetime import date, datetime, timedelta
@@ -223,6 +224,54 @@ def seed_listing_and_orders(conn, farm_id: str, batch_id: str) -> None:
             "演示数据：用于验证「有证书即可放行」的链路，不作为真实资质",
         ),
     )
+
+    seed_farm_logs(conn, farm_id)
+
+
+def seed_farm_logs(conn, farm_id: str) -> None:
+    """演示用农事记录：让溯源页一打开就有内容（含一张照片）。
+
+    日期与批次对齐（播种 2025-03-01 / 采收 2025-10-29），避免出现「采收后还在施肥」。
+    照片从 data/seed 复制到 data/uploads，跟真实上传走同一条读取路径。
+    """
+    uploads = ROOT / "data" / "uploads" / farm_id
+    uploads.mkdir(parents=True, exist_ok=True)
+    photo_src = ROOT / "data" / "seed" / "demo_orchard.jpg"
+    photo_path = None
+    if photo_src.exists():
+        name = "seed_orchard.jpg"
+        shutil.copyfile(photo_src, uploads / name)
+        photo_path = f"/uploads/{farm_id}/{name}"
+
+    rows = [
+        (
+            "fl_seed_01",
+            "fertilize",
+            "施了一次腐熟有机肥，每亩 40 斤，雨前撒施",
+            "2025-04-10",
+            None,
+        ),
+        (
+            "fl_seed_02",
+            "pesticide",
+            "生物农药两次，重点喷叶背，间隔 7 天；用药后 21 天才采",
+            "2025-06-22",
+            photo_path,
+        ),
+        (
+            "fl_seed_03",
+            "irrigate",
+            "伏旱，滴灌补水 3 次，每次 2 小时",
+            "2025-08-15",
+            None,
+        ),
+    ]
+    for log_id, log_type, note, when, photo in rows:
+        conn.execute(
+            "INSERT OR REPLACE INTO farm_log (id, farm_id, log_type, note, photo_path, occurred_at, actor, created_at) "
+            "VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+            (log_id, farm_id, log_type, note, photo, when, "农户本人", when + "T08:00:00+00:00"),
+        )
 
 
 def main() -> None:
