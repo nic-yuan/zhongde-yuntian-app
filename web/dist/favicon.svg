@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="众得云田">
+  <rect width="64" height="64" rx="14" fill="#1d6b4a"/>
+  <circle cx="32" cy="38" r="14" fill="#f6b93b"/>
+  <path d="M32 24c5-7 15-8 19-4-3 7-12 9-19 4z" fill="#9fd8ac"/>
+  <path d="M31 25c-1-4 0-7 1-9" stroke="#9fd8ac" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+</svg>

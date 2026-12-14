@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+:root {
+  --zy-ink: #1b2b23;
+  --zy-leaf: #2f6b4f;
+  --zy-amber: #b8791f;
+  --zy-paper: #f6f4ec;
+}
+
+body {
+  margin: 0;
+  background: var(--zy-paper);
+  color: var(--zy-ink);
+  font-family: "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+}
