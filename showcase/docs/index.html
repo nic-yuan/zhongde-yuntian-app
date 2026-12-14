@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>众得园 · AI 新农人平台</title>
+<meta name="description" content="一次诚实的止损：做过什么、证明了什么、为什么停，以及还值得复用的方法论。">
+<meta property="og:title" content="众得园 · AI 新农人平台">
+<meta property="og:description" content="站上线了，但既没有流量，也没有收费点。这份文档说明为什么停，以及留下了什么。">
+<meta property="og:type" content="article">
+<style>
+/* 基础 tokens（与 editorial.css 兼容，作为兜底） */
+:root{
+  --bg:#fbf9f4; --card:#fffdf9; --card2:#f7f3ea;
+  --text:#1a1714; --muted:#5c554c; --sub:#8c8478;
+  --line:#e3dccf; --line2:#efe9dd;
+  --brand:#9a3412; --brand-soft:#f8ede5; --brand-line:#e6cebf;
+  --cheap:#3f6a3c; --dear:#9a3412;
+  --warn:#92600a; --warn-soft:#fbf3e2; --warn-line:#e8d5ab;
+  --radius:0px;
+  --serif:Georgia,"Times New Roman","Songti SC","SimSun",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Consolas,"Courier New",monospace;
+}
+html[data-theme="dark"]{
+  --bg:#14110e; --card:#1a1613; --card2:#201b17;
+  --text:#ece5dc; --muted:#a89d90; --sub:#7d7367;
+  --line:#332b24; --line2:#271f1a;
+  --brand:#e08b5c; --brand-soft:#2a1a12; --brand-line:#4a2c1c;
+  --cheap:#7ba86f; --dear:#e08b5c;
+  --warn:#e0b35c; --warn-soft:#2a2114; --warn-line:#4a3a17;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:var(--sans); background:var(--bg); color:var(--text);
+  line-height:1.72; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* header */
+header{background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.hd{display:flex;align-items:center;justify-content:space-between;height:56px;gap:14px}
+.logo{display:flex;align-items:center;gap:10px;min-width:0}
+.mark{
+  width:30px;height:30px;border:1px solid var(--brand-line);color:var(--brand);
+  display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;
+  font-family:var(--serif);
+}
+.logo h1{font-family:var(--serif);font-size:16px;font-weight:500;letter-spacing:-.2px;white-space:nowrap}
+.logo p{font-size:11px;color:var(--sub);white-space:nowrap}
+.hd-right{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.stamp{font-size:11.5px;color:var(--sub);text-align:right;line-height:1.35}
+.icon-btn{
+  width:32px;height:32px;border:1px solid var(--line);background:transparent;color:var(--muted);
+  cursor:pointer;font-size:14px;line-height:1;
+}
+.icon-btn:hover{color:var(--text);border-color:var(--sub)}
+
+/* hero */
+.hero{padding:34px 0 26px;border-bottom:1px solid var(--line)}
+.tagline{
+  display:inline-block;font-size:10.5px;letter-spacing:.08em;color:var(--brand);
+  border:1px solid var(--brand-line);padding:2px 8px;margin-bottom:14px;
+}
+.hero h2{
+  font-family:var(--serif);font-size:32px;font-weight:500;line-height:1.3;
+  letter-spacing:-.4px;max-width:22ch;
+}
+.hero h2 em{font-style:italic;color:var(--brand)}
+.hero .lead{font-size:14px;color:var(--muted);margin-top:14px;max-width:60ch}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:24px;border-top:1px solid var(--line)}
+.kpi{padding:13px 0 0}
+.kpi+.kpi{border-left:1px solid var(--line);padding-left:18px}
+.kpi .k{font-size:10.5px;color:var(--sub);letter-spacing:.05em}
+.kpi .v{font-family:var(--serif);font-size:26px;font-weight:500;letter-spacing:-.5px;line-height:1.25}
+.kpi .s{font-size:10.5px;color:var(--sub)}
+
+/* layout */
+.layout{display:grid;grid-template-columns:224px minmax(0,1fr);gap:46px;padding:32px 0 10px}
+nav.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 100px);overflow:auto;padding-bottom:20px}
+nav.toc .t{font-size:10.5px;color:var(--sub);letter-spacing:.07em;margin-bottom:9px}
+nav.toc a{
+  display:block;font-size:12.5px;color:var(--muted);text-decoration:none;
+  padding:3px 0 3px 10px;border-left:1px solid var(--line2);line-height:1.5;
+}
+nav.toc a:hover{color:var(--brand);border-left-color:var(--brand)}
+nav.toc a.lv3{padding-left:22px;font-size:12px;color:var(--sub)}
+nav.toc a.on{color:var(--brand);border-left-color:var(--brand);font-weight:600}
+
+/* article */
+article{min-width:0;padding-bottom:40px}
+article h1{display:none}
+article h2{
+  font-family:var(--serif);font-size:22px;font-weight:500;letter-spacing:-.2px;
+  margin:38px 0 12px;padding-top:14px;border-top:1px solid var(--line);
+}
+article h2:first-child{margin-top:0;padding-top:0;border-top:none}
+article h3{font-size:15px;font-weight:650;margin:24px 0 8px;letter-spacing:-.1px}
+article h4{font-size:13.5px;font-weight:650;margin:18px 0 6px;color:var(--muted)}
+article p{margin:11px 0;font-size:14px}
+article strong{font-weight:650}
+article em{font-style:italic}
+article a{color:var(--brand);text-decoration:none;border-bottom:1px solid var(--brand-line)}
+article a:hover{border-bottom-color:var(--brand)}
+article ul,article ol{margin:11px 0 11px 22px;font-size:14px}
+article li{margin:4px 0}
+article blockquote{
+  margin:14px 0;padding:10px 16px;border-left:3px solid var(--brand-line);
+  background:var(--card2);color:var(--muted);font-size:13.5px;
+}
+article blockquote p{margin:0}
+article code{
+  font-family:var(--mono);font-size:12.5px;background:var(--card2);
+  padding:1px 5px;border:1px solid var(--line2);
+}
+article pre{
+  background:var(--card2);border:1px solid var(--line2);padding:12px 14px;
+  overflow:auto;margin:14px 0;
+}
+article pre code{border:none;background:none;padding:0;font-size:12.5px;line-height:1.7}
+article hr{border:none;border-top:1px solid var(--line);margin:26px 0}
+article table{
+  width:100%;border-collapse:collapse;margin:16px 0;font-size:12.5px;
+  display:block;overflow-x:auto;white-space:nowrap;
+}
+article thead th{
+  text-align:left;font-weight:650;color:var(--muted);font-size:11px;
+  letter-spacing:.03em;border-bottom:1px solid var(--text);padding:7px 12px 7px 0;
+}
+article tbody td{border-bottom:1px solid var(--line2);padding:7px 12px 7px 0;vertical-align:top}
+article tbody tr:hover{background:var(--card2)}
+
+/* footer */
+.foot{margin-top:40px;padding:18px 0 30px;border-top:1px solid var(--line);font-size:11.5px;color:var(--sub);line-height:1.8}
+.foot b{color:var(--muted);font-weight:600}
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr;gap:0}
+  nav.toc{position:static;max-height:none;border-bottom:1px solid var(--line);margin-bottom:18px}
+  nav.toc .t{margin-top:4px}
+  .hero h2{font-size:24px}
+  .kpis{grid-template-columns:1fr 1fr}
+  .kpi:nth-child(3){border-left:none;padding-left:0}
+  article table{white-space:normal}
+}
+</style>
+<!-- 统一主题：构建时内联 -->
+<style>
+/* ============================================================================
+   Editorial · 全站统一主题（跨项目复用）
+   ----------------------------------------------------------------------------
+   参考：Stripe Press / 严肃财经媒体的数据版式
+   判决：衬线标题 + 暖纸底 + hairline 分隔 + 无框无影 + 砖红唯一强调
+
+   【使用方式】
+     在页面 head 末尾引用：link rel="stylesheet" href="themes/editorial.css"
+     （即排在页面基础 style **之后**，否则布局规则被基础样式覆盖，
+     会出现"配色生效、布局没生效"的半生效现象）
+     构建单文件时由 build_demo.py 内联替换。
+
+   【只改 tokens，不改结构】
+     结构（栅格、卡片布局）在页面基础样式里；本文件负责皮肤与排版。
+     新站点直接抄本文件，不要 fork 出第二份。
+
+   【核心 tokens】
+     底色  --bg #fbf9f4（暖纸）      --card #fffdf9      --card2 #f7f3ea
+     文字  --text #1a1714            --muted #5c554c     --sub #8c8478
+     分隔  --line #e3dccf            --line2 #efe9dd     （全部 1px hairline）
+     强调  --brand #9a3412（砖红）   --brand-soft #f8ede5 --brand-line #e6cebf
+     涨跌  --cheap #3f6a3c           --dear #9a3412
+     字体  --chart-font: Georgia / Times New Roman / Songti SC  ← 图表也跟随
+     形状  --radius: 0px             --shadow: none      （零圆角、零投影）
+
+   【本主题接管的组件】
+     header 底边        .logo h1 / .logo-badge          .hero h2（衬线 27px）
+     .kpis / .kpi       （无框、左 hairline 竖分）       .dist
+     .caliber           （透明底 + 左 3px 砖红）
+     .chip              （下划线条目式，选中砖红下划线）  .search input / .sel
+     .grid / .card      （三栏报纸式，底部 hairline）     .nm（衬线品名）
+     .badge             （透明底 + 1px 描边）            .price .n（衬线数字）
+     .qbars .dot        （圆点刻度，0% 也可见）
+     .tag               （透明底 + 1px 描边）
+     .modal / .mhd / .mkpi / .loc*                      .foot
+
+   【与样式相关的坑】
+     1) 选择器必须写 html[data-theme="light"], html[data-theme="dark"]
+        才有 (0,1,1) 特异性，压得过基础样式的 :root (0,1,0)。
+     2) 主题里的 <link> 若写在基础 <style> 之前，只会生效变量、不生效布局。
+     3) 图表颜色由页面读 CSS 变量（--brand/--line/--sub/--text/--line2），
+        所以换主题不必改 JS；新增图表时也照此办理。
+   ============================================================================ */
+html[data-theme="light"],
+html[data-theme="dark"] {
+  --radius: 0px;
+  --radius-sm: 0px;
+  --shadow: none;
+  --shadow-lg: none;
+  --bg: #fbf9f4;
+  --card: #fffdf9;
+  --card2: #f7f3ea;
+  --text: #1a1714;
+  --muted: #5c554c;
+  --sub: #8c8478;
+  --line: #e3dccf;
+  --line2: #efe9dd;
+  --brand: #9a3412;
+  --brand-soft: #f8ede5;
+  --brand-line: #e6cebf;
+  --cheap: #3f6a3c;
+  --cheap-soft: #eef3ec;
+  --dear: #9a3412;
+  --dear-soft: #f8ede5;
+  --warn: #92600a;
+  --warn-soft: #fbf3e2;
+  --warn-line: #e8d5ab;
+  --chart-font: Georgia, "Times New Roman", "Songti SC", "SimSun", serif;
+}
+
+/* 暗色token 必须单独定义：上面那个 combined 选择器给的是浅色值，
+   若不补这一块，会把浅色强加到 dark 主题上（表现为"点切换没反应"），
+   因为两者特异性相同、主题样式位置更靠后，会压住页面自带的 dark 块。 */
+html[data-theme="dark"] {
+  --bg: #14110e;
+  --card: #1a1613;
+  --card2: #201b17;
+  --text: #ece5dc;
+  --muted: #a89d90;
+  --sub: #7d7367;
+  --line: #332b24;
+  --line2: #271f1a;
+  --brand: #e08b5c;
+  --brand-soft: #2a1a12;
+  --brand-line: #4a2c1c;
+  --cheap: #7ba86f;
+  --cheap-soft: #12210f;
+  --dear: #e08b5c;
+  --dear-soft: #2a1a12;
+  --warn: #e0b35c;
+  --warn-soft: #2a2114;
+  --warn-line: #4a3a17;
+}
+
+body { font-size: 14px; }
+header { background: var(--bg); border-bottom: 1px solid var(--line); }
+.logo h1 { font-family: Georgia, "Times New Roman", "Songti SC", serif; font-size: 17px; font-weight: 500; }
+.logo-badge { background: transparent; color: var(--brand); border: 1px solid var(--brand-line); border-radius: 0; }
+
+.hero { grid-template-columns: 1.45fr .55fr; padding-top: 34px; }
+.hero h2 {
+  font-family: Georgia, "Times New Roman", "Songti SC", serif;
+  font-size: 27px; font-weight: 500; line-height: 1.34; letter-spacing: -.2px;
+}
+.hero h2 em { color: var(--brand); font-style: italic; }
+.hero .lead { font-size: 13.5px; line-height: 1.75; color: var(--muted); max-width: 58ch; }
+
+.kpis { gap: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-top: 22px; }
+.kpi { border: none; border-radius: 0; background: transparent; padding: 14px 0 14px 0; box-shadow: none; }
+.kpi + .kpi { border-left: 1px solid var(--line); padding-left: 18px; }
+.kpi .k { font-size: 11px; letter-spacing: .04em; color: var(--sub); }
+.kpi .v {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 30px; font-weight: 400; letter-spacing: -.5px;
+}
+.kpi .s { font-size: 10.5px; }
+
+.dist { border: 1px solid var(--line); border-radius: 0; background: transparent; box-shadow: none; }
+.dist .t { font-size: 11px; letter-spacing: .04em; }
+
+.caliber { border-radius: 0; background: transparent; border: 1px solid var(--line); border-left: 3px solid var(--brand); color: var(--muted); }
+.caliber.ok { background: transparent; border-color: var(--line); border-left-color: var(--brand); color: var(--muted); }
+.caliber b { color: var(--text); }
+
+.toolbar { background: var(--bg); border-bottom: 1px solid var(--line); }
+.chip { border-radius: 0; border: none; border-bottom: 2px solid transparent; background: transparent; padding: 6px 8px; color: var(--muted); }
+.chip:hover { color: var(--text); border-color: var(--line); }
+.chip.on { background: transparent; border-bottom-color: var(--brand); color: var(--brand); font-weight: 600; }
+.chip .n { opacity: .55; }
+.search input, .sel { border-radius: 0; background: transparent; border: 1px solid var(--line); }
+
+/* 卡片改成报纸式竖列（hairline 分隔），避免四列网格的错位 */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 0 30px;
+  border-top: 1px solid var(--line);
+}
+.card {
+  border: none; border-radius: 0; border-bottom: 1px solid var(--line);
+  background: transparent; box-shadow: none;
+  padding: 17px 0 15px; display: block;
+}
+.card:hover { transform: none; box-shadow: none; background: var(--card2); }
+.card .edge { display: none; }
+.card .top { margin-bottom: 8px; }
+.card .top > .badge {
+  display: inline-block; margin-top: 6px; background: transparent;
+  border: 1px solid currentColor; border-radius: 0; padding: 0 5px; font-size: 9.5px; font-weight: 500;
+}
+.nm { font-family: Georgia, "Times New Roman", "Songti SC", serif; font-size: 17px; font-weight: 500; }
+.meta { font-size: 10.5px; }
+.price { margin-bottom: 2px; }
+.price .n { font-family: Georgia, "Times New Roman", serif; font-size: 22px; font-weight: 400; }
+.act { margin: 8px 0; font-size: 12px; }
+.act .m { font-weight: 700; }
+.qbars { margin: 0; padding: 8px 0 0; border-top: 1px solid var(--line2); gap: 4px; }
+.qb .l { width: 48px; font-size: 10px; }
+.qb .track { height: 2px; }
+.qb .dot { width: 7px; height: 7px; top: -3px; border-radius: 50%; border: none; }
+.tags { margin-top: 8px; justify-content: flex-start; }
+.tag { background: transparent; border: 1px solid var(--line); border-radius: 0; color: var(--sub); font-size: 9px; }
+
+.modal { border-radius: 0; border: 1px solid var(--line); background: var(--bg); }
+.mhd { border-bottom: 1px solid var(--line); background: var(--bg); }
+.mhd h3 { font-family: Georgia, "Times New Roman", serif; font-size: 21px; font-weight: 500; }
+.mkpi div { border-radius: 0; background: transparent; border: none; border-left: 1px solid var(--line); }
+.mkpi div:first-child { border-left: none; }
+.mkpi .v { font-family: Georgia, "Times New Roman", serif; font-size: 21px; font-weight: 400; }
+.locrow input { border-radius: 0; background: transparent; }
+.locrow button { border-radius: 0; }
+.locnote { border-radius: 0; border-left: 3px solid var(--warn); }
+.foot { border-top: 1px solid var(--line); }
+
+@media (max-width: 980px) {
+  .card { grid-template-columns: 1fr; gap: 8px; }
+  .tags { justify-content: flex-start; }
+}
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hd">
+    <div class="logo">
+      <div class="mark">农</div>
+      <div>
+        <h1>众得园 · AI 新农人</h1>
+        <p>让不会经营的人拥有一个能卖的店铺</p>
+      </div>
+    </div>
+    <div class="hd-right">
+      <div class="stamp" id="stamp">赛事展示 · v1</div>
+      <button class="icon-btn" id="themeBtn" title="切换深浅色">◐</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="hero">
+    <div class="tagline">产品展示</div>
+    <h2>农户不缺地，也不缺货，<em>缺的是把专业活变傻瓜</em>。</h2>
+    <p class="lead">
+      这份文档说明：做过什么、证明了什么、为什么停，以及还剩下什么值得复用。
+      不是复盘检讨，是一次可核验的结项。
+    </p>
+    <div class="kpis">
+      <div class="kpi"><div class="k">可复用 skill</div><div class="v">13</div><div class="s">全部就位</div></div>
+      <div class="kpi"><div class="k">代码模板</div><div class="v">31</div><div class="s">Worker / Astro / D1</div></div>
+      <div class="kpi"><div class="k">线上站页数</div><div class="v">26</div><div class="s">sitemap 健全</div></div>
+      <div class="kpi"><div class="k">7 天点击 / 收入</div><div class="v">0 / $0</div><div class="s">曝光 36 次</div></div>
+    </div>
+  </section>
+
+  <div class="layout">
+    <nav class="toc" id="toc"><div class="t">目录</div><a href="#sec-1">一、一句话</a>
+<a href="#sec-2">二、产品形态</a>
+<a href="#sec-3">三、四条底线，我们做成了&quot;拦得住&quot;</a>
+<a class="lv3" href="#sec-4">底线 3 · 资质说法必须有证书兜底</a>
+<a class="lv3" href="#sec-5">底线 2 · AI 不能替人做承诺</a>
+<a class="lv3" href="#sec-6">底线 1 · 没有批次就没有商品</a>
+<a href="#sec-7">四、这套东西的技术铁律</a>
+<a href="#sec-8">五、产品现场的样子</a>
+<a href="#sec-9">六、需求对照（当前实现状态）</a>
+<a href="#sec-10">七、现场怎么看</a>
+<a href="#sec-11">八、一句话收尾</a></nav>
+    <article id="doc"><h1>众得园「AI 新农人」平台 · 产品展示</h1>
+<blockquote>
+<p>赛事展示页。完整系统需本地运行（含数据库与后端），本页是可公开访问的<strong>说明与证据页</strong>。
+依据：<code>众得园_AI新农人平台_需求归纳_v1.0</code>（9 场景 + 4 底线 + 6 不做）</p>
+</blockquote>
+<hr />
+<h2 id="sec-1">一、一句话</h2>
+<p><strong>让一个不懂数字化的农户，在一天之内把自家农场搬上线：能展示、能上架、能卖货，卖完由基地替他把货发出去。</strong></p>
+<p>关键不在技术，在于<strong>把专业动作拆成傻瓜步骤</strong>：建档拆成三步、写文案变成选一版、建站变成选模板、发货交给基地——每一段让农户少懂一点，他就多走一步。</p>
+<hr />
+<h2 id="sec-2">二、产品形态</h2>
+<p>两个角色、十一个页面，同一套数据：</p>
+<table>
+<thead>
+<tr>
+<th>角色</th>
+<th>页面</th>
+<th>他要什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>新农人</strong></td>
+<td>今日经营 / 我的农场 / 农场主页 / 商品上架 / 内容工坊 / 履约看板 / 溯源查询</td>
+<td>用最低门槛，把农场变成&quot;能卖的样子&quot;</td>
+</tr>
+<tr>
+<td><strong>平台运营</strong></td>
+<td>供给库 / 品控台 / 履约调度 / 农场清单</td>
+<td>有规则可依，不用天天救火</td>
+</tr>
+</tbody>
+</table>
+<p><img src="screenshots/farmer-dashboard.png" alt="新农人 · 今日经营" /></p>
+<p><strong>今日经营</strong>不是待办列表，是<strong>规则算出来的优先级</strong>：售后 &gt; 采收 &gt; 延误 &gt; 上架，每条带分值，农户不用判断先做哪个。</p>
+<p><img src="screenshots/platform-supply.png" alt="平台运营 · 供给库" /></p>
+<p><strong>供给库</strong>给农户基准价，农户不用懂定价。</p>
+<hr />
+<h2 id="sec-3">三、四条底线，我们做成了&quot;拦得住&quot;</h2>
+<p>需求里最狠的一句是：<strong>&quot;系统要在提交前拦住，而不是事后下架。&quot;</strong> 这句话我们做成了可现场验证的三处拦截。</p>
+<h3 id="sec-4">底线 3 · 资质说法必须有证书兜底</h3>
+<p><img src="screenshots/compliance-gate.png" alt="合规预检" /></p>
+<p>在商品详情里，文案只要出现「有机 / 绿色 / 地理标志 / 无农残」这类说法，系统会：</p>
+<ol>
+<li>判断这个农场<strong>有没有对应类型</strong>的证书</li>
+<li>判断证书<strong>是否在有效期内</strong>（过期不算）</li>
+<li>没有 → <strong>禁止上架</strong>，并逐条说明缺哪张证</li>
+</ol>
+<p>实测拦截：</p>
+<table>
+<thead>
+<tr>
+<th>输入</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>全网最好吃的有机脐橙，能降血压</code></td>
+<td>✗ 绝对化用语「最好」&lt;br&gt;✗ 功效宣称「降血压」属于医疗用语&lt;br&gt;✗ 资质「有机」需要有效的有机认证证书</td>
+</tr>
+<tr>
+<td><code>赣南脐橙 10 斤装，糖度 12.6 度，2025-10-29 采收</code></td>
+<td>✓ 通过</td>
+</tr>
+</tbody>
+</table>
+<p><strong>注意第二行</strong>：干净文案能过——不是把所有东西都拦死，只拦违规。而且「第一批」「第一次」这类正常说法不会误杀。</p>
+<h3 id="sec-5">底线 2 · AI 不能替人做承诺</h3>
+<p>价格 / 库存 / 资质宣称 / 检测结论 <strong>四项必须由人逐项勾选</strong>，不全勾，上架按钮是灰的。</p>
+<h3 id="sec-6">底线 1 · 没有批次就没有商品</h3>
+<p>商品表强制挂在批次上，接口层直接拒绝无批次的商品。</p>
+<hr />
+<h2 id="sec-7">四、这套东西的技术铁律</h2>
+<table>
+<thead>
+<tr>
+<th>铁律</th>
+<th>含义</th>
+<th>为什么重要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>确定性主干不出现 LLM</strong></td>
+<td>金额、等级、时效、产量全部由代码计算，可复算、可回放</td>
+<td>农户要能对账，评委要能追问</td>
+</tr>
+<tr>
+<td><strong>AI 节点不出现数字</strong></td>
+<td>文案里每个数字都要能在槽位表找到出处，否则整段作废</td>
+<td>杜绝&quot;AI 编一个糖度&quot;</td>
+</tr>
+<tr>
+<td><strong>未配置 LLM 时显式报错</strong></td>
+<td>不偷偷回退成模板冒充 AI</td>
+<td>宁可少一个功能，不可骗一次</td>
+</tr>
+<tr>
+<td><strong>数据三分法</strong></td>
+<td>真实 / 推算 / 演示，界面逐项标注</td>
+<td>气象是真实抓的，采收期是推算的，订单是演示的</td>
+</tr>
+</tbody>
+</table>
+<p>积温到采收期的推算是可复算的：<code>播种 2025-03-01 → 累计积温达 3910℃ → 推算采收 2025-10-29</code>。</p>
+<hr />
+<h2 id="sec-8">五、产品现场的样子</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="screenshots/farmer-farm.png" alt="" /></td>
+<td><img src="screenshots/farmer-content.png" alt="" /></td>
+</tr>
+<tr>
+<td><strong>我的农场</strong>：建档即出积温、采收日、估产</td>
+<td><strong>内容工坊</strong>：七天选题，农户照着拍</td>
+</tr>
+<tr>
+<td><img src="screenshots/farmer-trace.png" alt="" /></td>
+<td><img src="screenshots/platform-qc.png" alt="" /></td>
+</tr>
+<tr>
+<td><strong>溯源查询</strong>：一个溯源码查到批次、检测、物流</td>
+<td><strong>品控台</strong>：糖度/果径/瑕疵 → A/B/C 分级</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="sec-9">六、需求对照（当前实现状态）</h2>
+<table>
+<thead>
+<tr>
+<th>要求</th>
+<th>状态</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1 农场建档</td>
+<td>🟡 进行中</td>
+<td>已实现 4 字段极简建档 + 自动算积温采收；自然语言建档在开发</td>
+</tr>
+<tr>
+<td>S2 数字农场</td>
+<td>🟡 进行中</td>
+<td>农场/地块/批次/1064 天气象已通；农事记录在开发</td>
+</tr>
+<tr>
+<td>S3 产品与溯源</td>
+<td>✅ 完成</td>
+<td>批次 → 商品 → 溯源码 → 扫码页，含检测与物流</td>
+</tr>
+<tr>
+<td>S4 模板商城</td>
+<td>✅ 完成</td>
+<td>3 套模板 + 5 个区块开关</td>
+</tr>
+<tr>
+<td>S5 AI 内容 + 合规预检</td>
+<td>🟡 进行中</td>
+<td><strong>合规预检已完成</strong>（本轮重点）；AI 文案需配置凭证</td>
+</tr>
+<tr>
+<td>S6 内容助手</td>
+<td>🟡 进行中</td>
+<td>七天选题与脚本已完成；分镜在开发</td>
+</tr>
+<tr>
+<td>S7 订单闭环 + 防超卖</td>
+<td>⬜ 待做</td>
+<td>现有订单流水，询价/报价/集单/防超卖在开发</td>
+</tr>
+<tr>
+<td>S8 履约托管</td>
+<td>🟡 进行中</td>
+<td>提货/发货/延误/售后判定已通；照片留证在开发</td>
+</tr>
+<tr>
+<td>S9 运营后台</td>
+<td>⬜ 待做</td>
+<td>现有供给库/品控台/调度；审核、资质到期、看板在开发</td>
+</tr>
+<tr>
+<td>底线 1 · 无批次不上架</td>
+<td>✅ 守住</td>
+<td>接口层拦截</td>
+</tr>
+<tr>
+<td>底线 2 · 四项人工确认</td>
+<td>✅ 守住</td>
+<td>界面门控 + 接口 422</td>
+</tr>
+<tr>
+<td>底线 3 · 证书兜底</td>
+<td>✅ 守住</td>
+<td>词表拦截 + 证书有效期校验</td>
+</tr>
+<tr>
+<td>底线 4 · 门槛低到农户能走完</td>
+<td>✅ 守住</td>
+<td>4 字段建档、7 选题照抄</td>
+</tr>
+<tr>
+<td>6 项「明确不做」</td>
+<td>✅ 全部遵守</td>
+<td>无直播、无支付、无物联网、无农技问答、无消费者 App、无跨境</td>
+</tr>
+</tbody>
+</table>
+<p><strong>我们不把未完成的写成完成。</strong> 这张表就是按真实状态更新的。</p>
+<hr />
+<h2 id="sec-10">七、现场怎么看</h2>
+<p>完整系统需要本地运行（FastAPI + SQLite + 前端）：</p>
+<pre><code class="language-bash">pip install -r requirements.txt
+python scripts/run_all.py        # 打开 http://127.0.0.1:8000/
+</code></pre>
+<p>现场演示脚本的三处高光：</p>
+<ol>
+<li>商品文案写「有机脐橙」→ 被拒，提示缺哪张证书</li>
+<li>只勾「价格」就点上架 → 按钮灰，提示四项确认未完成</li>
+<li>同一批货连下两单 → 第二单被拦（防超卖）</li>
+</ol>
+<hr />
+<h2 id="sec-11">八、一句话收尾</h2>
+<p><strong>农户不缺地，也不缺货，缺的是把这三段专业活变成傻瓜步骤的人。</strong></p>
+</article>
+  </div>
+
+  <div class="foot">
+    <div><b>来源</b>：本项目 4 个目录、38 份文档合并压缩；原始过程文档在仓库 <code>_归档/</code>，结论已进正文。</div>
+    <div><b>为什么公开</b>：结项记录本身是能力证据——能写下"为什么停"比"继续硬撑"难。线上站的真实数据来自站点自身披露（2026-06-30 源数据检查、2026-07-10 内部复盘）。</div>
+    <div><b>未做</b>：<code>aicodingpricing.com</code> 源码不在本机，页面外露的运营数据尚未撤除（清单见仓库内文件，属内部事项）。</div>
+  </div>
+</div>
+
+<script>
+/* 主题 */
+(function () {
+  var saved = null;
+  try { saved = localStorage.getItem('station-theme'); } catch (e) {}
+  if (!saved) saved = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', saved);
+})();
+document.getElementById('themeBtn').onclick = function () {
+  var cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', cur);
+  try { localStorage.setItem('station-theme', cur); } catch (e) {}
+};
+
+/* 当前小节高亮 */
+(function () {
+  var links = [].slice.call(document.querySelectorAll('nav.toc a'));
+  if (!links.length || !('IntersectionObserver' in window)) return;
+  var map = {};
+  links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+  var obs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      links.forEach(function (a) { a.classList.remove('on'); });
+      var a = map[en.target.id];
+      if (a) a.classList.add('on');
+    });
+  }, { rootMargin: '-70px 0px -70% 0px' });
+  document.querySelectorAll('article h2,article h3').forEach(function (h) { obs.observe(h); });
+})();
+</script>
+</body>
+</html>
