@@ -11,6 +11,7 @@ from datetime import datetime, timezone
 from fastapi import APIRouter, Depends
 
 from app.api.deps import get_conn
+from app.api.farm_logs import recent_logs_for_batch
 from app.api.schemas import TraceResponse
 from app.core.errors import NotFound
 
@@ -60,6 +61,9 @@ def get_trace(code: str, conn: sqlite3.Connection = Depends(get_conn)) -> TraceR
         "UPDATE trace_code SET verify_count = verify_count + 1 WHERE code = ?", (code,)
     )
 
+    # S2：扫码能看到这块地最近做过什么（施肥/打药/灌溉 + 照片）
+    logs = recent_logs_for_batch(conn, batch["id"], limit=5)
+
     return TraceResponse(
         code=code,
         batch_no=batch["batch_no"],
@@ -70,4 +74,5 @@ def get_trace(code: str, conn: sqlite3.Connection = Depends(get_conn)) -> TraceR
         origin_region_name=region["name"] if region else "演示区县",
         verify_count=int(record["verify_count"]) + 1,
         fetched_at=datetime.now(timezone.utc),
+        farm_logs=logs,
     )

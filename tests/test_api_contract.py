@@ -9,7 +9,7 @@ def test_health(client) -> None:
     body = response.json()
     assert body["status"] == "ok"
     assert body["db_ready"] is True
-    assert body["table_count"] == 17
+    assert body["table_count"] == 18
     assert body["ai_strict_mode"] is True
 
 

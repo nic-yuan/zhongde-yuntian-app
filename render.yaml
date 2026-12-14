@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: zhongde-yuntian
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: ZY_ENV
+        value: prod
+      # 下面三项不写死在仓库里：部署时在 Render 控制台填
+      - key: ZY_LLM_BASE_URL
+        sync: false
+      - key: ZY_LLM_API_KEY
+        sync: false
+      - key: ZY_LLM_MODEL
+        value: deepseek-chat

@@ -107,6 +107,8 @@ class TraceResponse(BaseModel):
     origin_region_name: str
     verify_count: int
     fetched_at: datetime
+    # S2：扫码能看到的农事记录（最近几条，含照片）
+    farm_logs: list[dict[str, Any]] = Field(default_factory=list)
 
 
 # ---------------------------------------------------------------- 合规预检（底线 2、3）

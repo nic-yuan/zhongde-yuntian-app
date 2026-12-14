@@ -27,6 +27,7 @@ EXPECTED_TABLES = {
     "task",
     "decision_log",
     "certificate",
+    "farm_log",
 }
 
 

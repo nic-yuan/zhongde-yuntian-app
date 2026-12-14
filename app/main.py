@@ -16,7 +16,19 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
 from app import APP_NAME, __version__
-from app.api import compliance, content, farms, health, listings, logs, ops, supply, tasks, trace
+from app.api import (
+    compliance,
+    content,
+    farm_logs,
+    farms,
+    health,
+    listings,
+    logs,
+    ops,
+    supply,
+    tasks,
+    trace,
+)
 from app.core.config import ROOT_DIR, get_settings
 from app.core.logging import setup_logging
 from app.core.trace import new_trace_id
@@ -60,6 +72,7 @@ def create_app() -> FastAPI:
 
     app.include_router(health.router, prefix="/api")
     app.include_router(farms.router, prefix="/api")
+    app.include_router(farm_logs.router, prefix="/api")
     app.include_router(supply.router, prefix="/api")
     app.include_router(listings.router, prefix="/api")
     app.include_router(content.router, prefix="/api")
@@ -68,6 +81,12 @@ def create_app() -> FastAPI:
     app.include_router(tasks.router, prefix="/api")
     app.include_router(trace.router, prefix="/api")
     app.include_router(logs.router, prefix="/api")
+
+    # 农事记录的照片：/uploads/<farm_id>/<uuid>.jpg
+    # 必须排在 "/" 静态挂载之前，否则会被 dist 的挂载抢走
+    uploads = ROOT_DIR / "data" / "uploads"
+    uploads.mkdir(parents=True, exist_ok=True)
+    app.mount("/uploads", StaticFiles(directory=str(uploads)), name="uploads")
 
     # 整个 dist 挂在根路径：favicon / robots / 未来新增的静态文件都能取到。
     # API 路由与中间件先注册，因此不会被这个挂载抢走；未匹配的 /api/* 仍由路由返回 404。

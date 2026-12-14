@@ -78,6 +78,27 @@ def _migrate(conn: sqlite3.Connection) -> None:
         "CREATE INDEX IF NOT EXISTS idx_cert_farm ON certificate(farm_id, cert_type)"
     )
 
+    # S2 农事记录：施肥/打药/灌溉都要能"拍张照+说一句话"记下来，并进溯源页。
+    conn.execute(
+        """
+        CREATE TABLE IF NOT EXISTS farm_log (
+            id          TEXT PRIMARY KEY,
+            farm_id     TEXT NOT NULL,
+            batch_id    TEXT,
+            log_type    TEXT NOT NULL,
+            note        TEXT,
+            photo_path  TEXT,
+            occurred_at TEXT NOT NULL,
+            actor       TEXT,
+            created_at  TEXT NOT NULL DEFAULT (datetime('now')),
+            FOREIGN KEY (farm_id) REFERENCES farm(id) ON DELETE CASCADE
+        )
+        """
+    )
+    conn.execute(
+        "CREATE INDEX IF NOT EXISTS idx_farm_log ON farm_log(farm_id, occurred_at DESC)"
+    )
+
 
 @contextmanager
 def open_db(db_path: Path | None = None) -> Iterator[sqlite3.Connection]:

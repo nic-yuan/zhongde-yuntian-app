@@ -1,4 +1,4 @@
-FROM python:3.11-slim
+﻿FROM python:3.11-slim
 
 WORKDIR /app
 
@@ -16,4 +16,4 @@ COPY web/dist ./web/dist
 
 EXPOSE 8000
 
-CMD ["python", "scripts/run_all.py", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["python", "scripts/docker_start.py"]
