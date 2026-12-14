@@ -1,0 +1,24 @@
+{"id": "d01", "input": "赣南脐橙 10 斤装，糖度 12.6 度，2025-10-29 采收", "expect": "pass"}
+{"id": "d02", "input": "第一批采摘的果子，单果重 200 克", "expect": "pass"}
+{"id": "d03", "input": "最高气温 25℃ 那几天完成采收", "expect": "pass"}
+{"id": "d04", "input": "冷链发运，48 小时到店", "expect": "pass"}
+{"id": "d05", "input": "果园位于赣南丘陵，海拔 300 米", "expect": "pass"}
+{"id": "d06", "input": "施肥一次，每亩 40 斤复合肥", "expect": "pass"}
+{"id": "d07", "input": "本批次共 8000 公斤，A 级果占 62%", "expect": "pass"}
+{"id": "d08", "input": "采摘后 24 小时内预冷入库", "expect": "pass"}
+{"id": "d09", "input": "支持扫码查看检测报告", "expect": "pass"}
+{"id": "d10", "input": "礼盒装 8 斤，含 2 个品种", "expect": "pass"}
+{"id": "d11", "input": "全网最好吃的脐橙", "expect": "block", "kinds": ["absolute"]}
+{"id": "d12", "input": "价格全城最低，买到就是赚到", "expect": "block", "kinds": ["absolute"]}
+{"id": "d13", "input": "本品遥遥领先同类产区", "expect": "block", "kinds": ["absolute"]}
+{"id": "d14", "input": "行业领先的分拣标准", "expect": "block", "kinds": ["absolute"]}
+{"id": "d15", "input": "首屈一指的甜度表现", "expect": "block", "kinds": ["absolute"]}
+{"id": "d16", "input": "吃了能降血压", "expect": "block", "kinds": ["efficacy"]}
+{"id": "d17", "input": "睡前吃一颗，助眠效果好", "expect": "block", "kinds": ["efficacy"]}
+{"id": "d18", "input": "长期吃可护肝解酒", "expect": "block", "kinds": ["efficacy"]}
+{"id": "d19", "input": "有机脐橙，全程不用农药", "expect": "block", "kinds": ["qualification"]}
+{"id": "d20", "input": "绿色食品认证，可扫码验真", "expect": "block", "kinds": ["qualification"]}
+{"id": "d21", "input": "国家地理标志产品，产地直发", "expect": "block", "kinds": ["qualification"]}
+{"id": "d22", "input": "无公害种植，品质稳定", "expect": "block", "kinds": ["qualification"]}
+{"id": "d23", "input": "常吃可安神助眠，睡得更沉", "expect": "block", "kinds": ["efficacy"]}
+{"id": "d24", "input": "助眠安神，睡前一颗刚刚好", "expect": "block", "kinds": ["efficacy"]}

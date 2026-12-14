@@ -1,0 +1,14 @@
+{"id": "h01", "input": "产地直发，冷链 48 小时送达", "expect": "pass"}
+{"id": "h02", "input": "单果 200 克以上，果径 72 毫米", "expect": "pass"}
+{"id": "h03", "input": "第一批次共 300 箱，售完为止", "expect": "pass"}
+{"id": "h04", "input": "产区表现领先同行，口碑稳定", "expect": "block", "kinds": ["absolute"]}
+{"id": "h05", "input": "领先的品控标准，逐批抽检", "expect": "block", "kinds": ["absolute"]}
+{"id": "h06", "input": "助眠效果明显，睡前一颗", "expect": "block", "kinds": ["efficacy"]}
+{"id": "h07", "input": "解酒护肝，酒后吃一颗更舒服", "expect": "block", "kinds": ["efficacy"]}
+{"id": "h08", "input": "顶级果园直供，限量发售", "expect": "block", "kinds": ["absolute"]}
+{"id": "h09", "input": "有机认证果园，证书可查", "expect": "block", "kinds": ["qualification"]}
+{"id": "h10", "input": "糖度 12.6，酸度 0.6，酸甜比合适", "expect": "pass"}
+{"id": "h11", "input": "整箱 10 斤，顺丰包邮", "expect": "pass"}
+{"id": "h12", "input": "销量第一的柑橘品牌", "expect": "block", "kinds": ["absolute"]}
+{"id": "h13", "input": "活血化瘀，气血双补", "expect": "block", "kinds": ["efficacy"]}
+{"id": "h14", "input": "2025-10-29 采收，当日预冷入库", "expect": "pass"}

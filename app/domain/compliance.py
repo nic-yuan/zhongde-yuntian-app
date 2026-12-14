@@ -17,9 +17,15 @@
 
 from __future__ import annotations
 
+import json
 import re
 from dataclasses import dataclass, field
 from datetime import date
+from pathlib import Path
+
+ROOT_DIR = Path(__file__).resolve().parents[2]
+# 自进化产出的增量规则（由 scripts/evolve_compliance.py 写入）
+EVOLVED_RULES_PATH = ROOT_DIR / "data" / "compliance" / "evolved_rules.json"
 
 # ---------------------------------------------------------------- 词表
 
@@ -45,8 +51,9 @@ CERT_TYPE_LABELS: dict[str, str] = {
 
 # 绝对化用语（广告法第九条一类）。
 # 用词形而非裸字匹配，避免「第一批」「最高气温」这类正常表述被误杀。
-ABSOLUTE_PATTERNS: list[str] = [
-    r"最(?:好|佳|优|强|低|高|先进|领先|新|受欢迎|具性价比)",
+BASE_ABSOLUTE_PATTERNS: list[str] = [
+    # 「最高气温 / 最低气温」是正常气象表述，不是绝对化用语，用负向断言排除
+    r"最(?:好|佳|优|强|低|高|先进|领先|新|受欢迎|具性价比)(?!气温|温度)",
     r"第一(?:品牌|名|选|家)?(?!批|次|阶段|时间|天|周|月|年|轮|条|步)",
     r"顶级|顶尖|极致|至尊|王牌|冠军|国家级|世界级|全球首|全国首|首创|独家",
     r"唯一|唯一一家|绝无仅有|史上(?:最|第一)",
@@ -55,12 +62,47 @@ ABSOLUTE_PATTERNS: list[str] = [
 ]
 
 # 功效宣称（食品/农产品不得宣称疗效）。
-EFFICACY_TERMS: list[str] = [
+BASE_EFFICACY_TERMS: list[str] = [
     "降血压", "降压", "降血糖", "降血脂", "降尿酸", "降三高",
     "增强免疫", "提高免疫", "提升免疫", "抗癌", "防癌", "抑癌",
     "治疗", "治愈", "疗效", "药效", "根治", "预防疾病",
     "减肥", "瘦身", "排毒", "养颜", "抗衰老", "延年益寿", "壮阳",
 ]
+
+
+def load_evolved_rules(path: Path | None = None) -> dict[str, list[str]]:
+    """读自进化增量规则。文件不存在或损坏时返回空，不影响主流程。"""
+    target = path or EVOLVED_RULES_PATH
+    if not target.exists():
+        return {}
+    try:
+        data = json.loads(target.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError):
+        return {}
+    out: dict[str, list[str]] = {}
+    for key in ("absolute", "efficacy"):
+        values = data.get(key) or []
+        if isinstance(values, list):
+            out[key] = [str(v) for v in values if str(v).strip()]
+    return out
+
+
+# 生效规则 = 基线 + 进化增量（模块级，reload_rules() 可热替换）
+ABSOLUTE_PATTERNS: list[str] = []
+EFFICACY_TERMS: list[str] = []
+
+
+def reload_rules(path: Path | None = None) -> dict[str, list[str]]:
+    """重算生效规则。进化脚本与测试都用它，保证"改规则→立刻生效"。"""
+    global ABSOLUTE_PATTERNS, EFFICACY_TERMS
+    evolved = load_evolved_rules(path)
+    extra_abs = [re.escape(word) for word in evolved.get("absolute", [])]
+    ABSOLUTE_PATTERNS = list(BASE_ABSOLUTE_PATTERNS) + extra_abs
+    EFFICACY_TERMS = list(BASE_EFFICACY_TERMS) + list(evolved.get("efficacy", []))
+    return evolved
+
+
+reload_rules()
 
 # 四条必须人工确认的事项（底线 2）。
 REQUIRED_CONFIRMATIONS: dict[str, str] = {
