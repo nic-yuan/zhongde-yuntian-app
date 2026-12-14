@@ -10,3 +10,5 @@ data/app.db-shm
 data/uploads/
 dist_package/
 *.log
+release/*
+!release/README.md
