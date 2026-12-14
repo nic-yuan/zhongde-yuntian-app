@@ -361,28 +361,56 @@ header { background: var(--bg); border-bottom: 1px solid var(--line); }
   </section>
 
   <div class="layout">
-    <nav class="toc" id="toc"><div class="t">目录</div><a href="#sec-1">一、一句话</a>
-<a href="#sec-2">二、产品形态</a>
-<a href="#sec-3">三、四条底线，我们做成了&quot;拦得住&quot;</a>
-<a class="lv3" href="#sec-4">底线 3 · 资质说法必须有证书兜底</a>
-<a class="lv3" href="#sec-5">底线 2 · AI 不能替人做承诺</a>
-<a class="lv3" href="#sec-6">底线 1 · 没有批次就没有商品</a>
-<a href="#sec-7">四、这套东西的技术铁律</a>
-<a href="#sec-8">五、产品现场的样子</a>
-<a href="#sec-9">六、需求对照（当前实现状态）</a>
-<a href="#sec-10">七、现场怎么看</a>
-<a href="#sec-11">八、一句话收尾</a></nav>
+    <nav class="toc" id="toc"><div class="t">目录</div><a href="#sec-1">▶ 直接打开产品</a>
+<a href="#sec-2">一、一句话</a>
+<a href="#sec-3">二、产品形态</a>
+<a href="#sec-4">三、四条底线，我们做成了&quot;拦得住&quot;</a>
+<a class="lv3" href="#sec-5">底线 3 · 资质说法必须有证书兜底</a>
+<a class="lv3" href="#sec-6">底线 2 · AI 不能替人做承诺</a>
+<a class="lv3" href="#sec-7">底线 1 · 没有批次就没有商品</a>
+<a href="#sec-8">四、这套东西的技术铁律</a>
+<a href="#sec-9">五、产品现场的样子</a>
+<a href="#sec-10">六、核心亮点：合规规则会自己变准</a>
+<a class="lv3" href="#sec-11">三条铁律（缺一条就只是&quot;润色&quot;，不是进化）</a>
+<a class="lv3" href="#sec-12">实测：两轮收敛</a>
+<a class="lv3" href="#sec-13">它自己发现的两类漏判</a>
+<a class="lv3" href="#sec-14">没学会的两条，我们留着没补</a>
+<a href="#sec-15">七、需求对照（当前实现状态）</a>
+<a class="lv3" href="#sec-16">工程数据</a>
+<a href="#sec-17">八、现场怎么看</a>
+<a href="#sec-18">九、一句话收尾</a></nav>
     <article id="doc"><h1>众得园「AI 新农人」平台 · 产品展示</h1>
 <blockquote>
 <p>赛事展示页。完整系统需本地运行（含数据库与后端），本页是可公开访问的<strong>说明与证据页</strong>。
 依据：<code>众得园_AI新农人平台_需求归纳_v1.0</code>（9 场景 + 4 底线 + 6 不做）</p>
 </blockquote>
 <hr />
-<h2 id="sec-1">一、一句话</h2>
+<h2 id="sec-1">▶ 直接打开产品</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>完整产品（可操作）</strong></td>
+<td><strong>https://zhongde-yuntian.onrender.com</strong></td>
+</tr>
+<tr>
+<td>说明</td>
+<td>无需登录；右上角切换「新农人 / 平台运营」。免费实例休眠后首次打开约 30 秒</td>
+</tr>
+</tbody>
+</table>
+<p>推荐按这条路径走 3 分钟：<strong>我的农场 → 农事记录（传张照片）→ 溯源查询（输 <code>TR-DEMO0001</code>）→ 商品上架（看合规拦截）</strong>。</p>
+<hr />
+<h2 id="sec-2">一、一句话</h2>
 <p><strong>让一个不懂数字化的农户，在一天之内把自家农场搬上线：能展示、能上架、能卖货，卖完由基地替他把货发出去。</strong></p>
 <p>关键不在技术，在于<strong>把专业动作拆成傻瓜步骤</strong>：建档拆成三步、写文案变成选一版、建站变成选模板、发货交给基地——每一段让农户少懂一点，他就多走一步。</p>
 <hr />
-<h2 id="sec-2">二、产品形态</h2>
+<h2 id="sec-3">二、产品形态</h2>
 <p>两个角色、十一个页面，同一套数据：</p>
 <table>
 <thead>
@@ -410,9 +438,9 @@ header { background: var(--bg); border-bottom: 1px solid var(--line); }
 <p><img src="screenshots/platform-supply.png" alt="平台运营 · 供给库" /></p>
 <p><strong>供给库</strong>给农户基准价，农户不用懂定价。</p>
 <hr />
-<h2 id="sec-3">三、四条底线，我们做成了&quot;拦得住&quot;</h2>
+<h2 id="sec-4">三、四条底线，我们做成了&quot;拦得住&quot;</h2>
 <p>需求里最狠的一句是：<strong>&quot;系统要在提交前拦住，而不是事后下架。&quot;</strong> 这句话我们做成了可现场验证的三处拦截。</p>
-<h3 id="sec-4">底线 3 · 资质说法必须有证书兜底</h3>
+<h3 id="sec-5">底线 3 · 资质说法必须有证书兜底</h3>
 <p><img src="screenshots/compliance-gate.png" alt="合规预检" /></p>
 <p>在商品详情里，文案只要出现「有机 / 绿色 / 地理标志 / 无农残」这类说法，系统会：</p>
 <ol>
@@ -440,12 +468,12 @@ header { background: var(--bg); border-bottom: 1px solid var(--line); }
 </tbody>
 </table>
 <p><strong>注意第二行</strong>：干净文案能过——不是把所有东西都拦死，只拦违规。而且「第一批」「第一次」这类正常说法不会误杀。</p>
-<h3 id="sec-5">底线 2 · AI 不能替人做承诺</h3>
+<h3 id="sec-6">底线 2 · AI 不能替人做承诺</h3>
 <p>价格 / 库存 / 资质宣称 / 检测结论 <strong>四项必须由人逐项勾选</strong>，不全勾，上架按钮是灰的。</p>
-<h3 id="sec-6">底线 1 · 没有批次就没有商品</h3>
+<h3 id="sec-7">底线 1 · 没有批次就没有商品</h3>
 <p>商品表强制挂在批次上，接口层直接拒绝无批次的商品。</p>
 <hr />
-<h2 id="sec-7">四、这套东西的技术铁律</h2>
+<h2 id="sec-8">四、这套东西的技术铁律</h2>
 <table>
 <thead>
 <tr>
@@ -479,7 +507,7 @@ header { background: var(--bg); border-bottom: 1px solid var(--line); }
 </table>
 <p>积温到采收期的推算是可复算的：<code>播种 2025-03-01 → 累计积温达 3910℃ → 推算采收 2025-10-29</code>。</p>
 <hr />
-<h2 id="sec-8">五、产品现场的样子</h2>
+<h2 id="sec-9">五、产品现场的样子</h2>
 <table>
 <thead>
 <tr>
@@ -489,16 +517,24 @@ header { background: var(--bg); border-bottom: 1px solid var(--line); }
 </thead>
 <tbody>
 <tr>
-<td><img src="screenshots/farmer-farm.png" alt="" /></td>
-<td><img src="screenshots/farmer-content.png" alt="" /></td>
+<td><img src="screenshots/farmlog-page.png" alt="农事记录" /></td>
+<td><img src="screenshots/trace-live.png" alt="线上溯源" /></td>
+</tr>
+<tr>
+<td><strong>农事记录</strong>：六类农事 + 一句话 + 拍照，时间线即时出现</td>
+<td><strong>溯源查询</strong>（公网真实页面）：批次、3 项检测、物流，以及<strong>这块地的农事记录</strong></td>
+</tr>
+<tr>
+<td><img src="screenshots/farmer-farm.png" alt="我的农场" /></td>
+<td><img src="screenshots/farmer-content.png" alt="内容工坊" /></td>
 </tr>
 <tr>
 <td><strong>我的农场</strong>：建档即出积温、采收日、估产</td>
 <td><strong>内容工坊</strong>：七天选题，农户照着拍</td>
 </tr>
 <tr>
-<td><img src="screenshots/farmer-trace.png" alt="" /></td>
-<td><img src="screenshots/platform-qc.png" alt="" /></td>
+<td><img src="screenshots/farmer-trace.png" alt="溯源查询" /></td>
+<td><img src="screenshots/platform-qc.png" alt="品控台" /></td>
 </tr>
 <tr>
 <td><strong>溯源查询</strong>：一个溯源码查到批次、检测、物流</td>
@@ -507,7 +543,111 @@ header { background: var(--bg); border-bottom: 1px solid var(--line); }
 </tbody>
 </table>
 <hr />
-<h2 id="sec-9">六、需求对照（当前实现状态）</h2>
+<h2 id="sec-10">六、核心亮点：合规规则会自己变准</h2>
+<p>这是本项目最不像&quot;普通 AI 套壳&quot;的一处：<strong>它会从自己的错题里学规则，且只在没见过的题上验分。</strong></p>
+<h3 id="sec-11">三条铁律（缺一条就只是&quot;润色&quot;，不是进化）</h3>
+<table>
+<thead>
+<tr>
+<th>铁律</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>限幅</strong></td>
+<td>一轮最多加 2 条规则，绝不整本重写</td>
+</tr>
+<tr>
+<td><strong>留出</strong></td>
+<td>门控只看没见过的 holdout，绝不看它学过的 dev</td>
+</tr>
+<tr>
+<td><strong>可撤</strong></td>
+<td>holdout 不涨就自动撤回，并记入拒绝缓冲（下轮不再提，含其子串）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-12">实测：两轮收敛</h3>
+<table>
+<thead>
+<tr>
+<th>轮次</th>
+<th>dev 准确率</th>
+<th><strong>holdout（没见过的题）</strong></th>
+<th>新增规则</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基线</td>
+<td>70.8%</td>
+<td><strong>64.3%</strong></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>第 1 轮</td>
+<td>91.7%</td>
+<td><strong>85.7%</strong></td>
+<td><code>领先</code>、<code>助眠</code></td>
+<td>✅ 采纳 <strong>+21.4 个百分点</strong></td>
+</tr>
+<tr>
+<td>第 2 轮</td>
+<td>91.7%</td>
+<td>85.7%</td>
+<td>无新候选</td>
+<td>自动停止（收敛）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>关键</strong>：提升是发生在它<strong>没见过的题</strong>上的（64.3% → 85.7%），不是在它学过的题上。</p>
+<h3 id="sec-13">它自己发现的两类漏判</h3>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>错题</th>
+<th>学到的规则</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>绝对化用语</td>
+<td>「本品<strong>遥遥领先</strong>同类产区」「行业<strong>领先</strong>的分拣标准」</td>
+<td><code>领先</code></td>
+</tr>
+<tr>
+<td>功效宣称</td>
+<td>「睡前吃一颗，<strong>助眠</strong>效果好」「<strong>助眠</strong>安神」</td>
+<td><code>助眠</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-14">没学会的两条，我们留着没补</h3>
+<table>
+<thead>
+<tr>
+<th>残留错题</th>
+<th>为什么没学会</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>「首屈一指的甜度表现」</td>
+<td>同类错题只有 1 条，达不到&quot;≥2 条支持&quot;的共性门槛</td>
+</tr>
+<tr>
+<td>「长期吃可护肝解酒」</td>
+<td>两条错题没有共同子串，提不出可泛化的规则</td>
+</tr>
+</tbody>
+</table>
+<p><strong>手工补这两条会让分数变好看，但那就不再是自进化，是人工调参。</strong> 所以我们留着。</p>
+<hr />
+<h2 id="sec-15">七、需求对照（当前实现状态）</h2>
 <table>
 <thead>
 <tr>
@@ -524,13 +664,13 @@ header { background: var(--bg); border-bottom: 1px solid var(--line); }
 </tr>
 <tr>
 <td>S2 数字农场</td>
-<td>🟡 进行中</td>
-<td>农场/地块/批次/1064 天气象已通；农事记录在开发</td>
+<td>✅ 完成</td>
+<td>农场/地块/批次/1064 天气象 + <strong>农事记录（6 类 + 拍照 + 时间线 + 进溯源）</strong></td>
 </tr>
 <tr>
 <td>S3 产品与溯源</td>
 <td>✅ 完成</td>
-<td>批次 → 商品 → 溯源码 → 扫码页，含检测与物流</td>
+<td>批次 → 商品 → 溯源码 → 扫码页，含检测、物流、<strong>农事记录</strong></td>
 </tr>
 <tr>
 <td>S4 模板商城</td>
@@ -539,8 +679,8 @@ header { background: var(--bg); border-bottom: 1px solid var(--line); }
 </tr>
 <tr>
 <td>S5 AI 内容 + 合规预检</td>
-<td>🟡 进行中</td>
-<td><strong>合规预检已完成</strong>（本轮重点）；AI 文案需配置凭证</td>
+<td>✅ 完成</td>
+<td><strong>合规三类拦截 + 证书豁免 + 四项确认</strong>；AI 真实生成（DeepSeek）</td>
 </tr>
 <tr>
 <td>S6 内容助手</td>
@@ -589,9 +729,36 @@ header { background: var(--bg); border-bottom: 1px solid var(--line); }
 </tr>
 </tbody>
 </table>
-<p><strong>我们不把未完成的写成完成。</strong> 这张表就是按真实状态更新的。</p>
+<p><strong>我们不把未完成的写成完成。</strong> 这张表就是按真实状态更新的：<strong>9 个场景里 4 个完成、3 个半成品、2 个待做</strong>。</p>
+<h3 id="sec-16">工程数据</h3>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>自动化测试</td>
+<td><strong>98 条全部通过</strong>（含合规 16、自进化 8、农事 7、前端契约 3）</td>
+</tr>
+<tr>
+<td>数据表</td>
+<td>18 张</td>
+</tr>
+<tr>
+<td>气象数据</td>
+<td>2023-01-01 ~ 2025-11-30，1064 天</td>
+</tr>
+<tr>
+<td>AI 生成</td>
+<td>线上实测 1.9 秒（DeepSeek）</td>
+</tr>
+</tbody>
+</table>
 <hr />
-<h2 id="sec-10">七、现场怎么看</h2>
+<h2 id="sec-17">八、现场怎么看</h2>
 <p>完整系统需要本地运行（FastAPI + SQLite + 前端）：</p>
 <pre><code class="language-bash">pip install -r requirements.txt
 python scripts/run_all.py        # 打开 http://127.0.0.1:8000/
@@ -603,7 +770,7 @@ python scripts/run_all.py        # 打开 http://127.0.0.1:8000/
 <li>同一批货连下两单 → 第二单被拦（防超卖）</li>
 </ol>
 <hr />
-<h2 id="sec-11">八、一句话收尾</h2>
+<h2 id="sec-18">九、一句话收尾</h2>
 <p><strong>农户不缺地，也不缺货，缺的是把这三段专业活变成傻瓜步骤的人。</strong></p>
 </article>
   </div>

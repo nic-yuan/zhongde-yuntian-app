@@ -63,6 +63,19 @@ def _parse_table_row(line: str) -> list[str]:
     return cells
 
 
+def _fill_cell(cell, text: str, *, bold: bool = False, size: float = 9.5) -> None:
+    """表格单元格也要解析 **加粗** / `代码`，否则会直接露出星号。"""
+    from docx.shared import Pt
+
+    cell.text = ""
+    paragraph = cell.paragraphs[0]
+    _add_rich_text(paragraph, text)
+    for run in paragraph.runs:
+        run.font.size = Pt(size)
+        if bold:
+            run.bold = True
+
+
 def md_to_docx(md_path: Path, docx_path: Path) -> Path:
     from docx import Document
     from docx.enum.text import WD_ALIGN_PARAGRAPH
@@ -109,20 +122,11 @@ def md_to_docx(md_path: Path, docx_path: Path) -> Path:
             table = doc.add_table(rows=1, cols=len(header))
             table.style = "Light Grid Accent 1"
             for j, cell in enumerate(header):
-                table.rows[0].cells[j].text = cell
-                for paragraph in table.rows[0].cells[j].paragraphs:
-                    for run in paragraph.runs:
-                        run.bold = True
-                        run.font.size = Pt(9.5)
-                        _set_cjk_font(run)
+                _fill_cell(table.rows[0].cells[j], cell, bold=True)
             for row in rows:
                 cells = table.add_row().cells
                 for j in range(min(len(row), len(header))):
-                    cells[j].text = row[j]
-                    for paragraph in cells[j].paragraphs:
-                        for run in paragraph.runs:
-                            run.font.size = Pt(9.5)
-                            _set_cjk_font(run)
+                    _fill_cell(cells[j], row[j])
             doc.add_paragraph()
             continue
 
