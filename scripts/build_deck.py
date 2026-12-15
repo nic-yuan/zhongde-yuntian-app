@@ -177,7 +177,7 @@ def build() -> Path:
         "路演：2026 年 12 月 25–26 日 · 海口 Opiece OPC 社区",
         size=12, color=MUTED, spacing=1.5)
     _tx(s, MARGIN, Inches(6.32), BODY_W, Inches(0.34),
-        "参赛人 袁文同　｜　赛题序号 7　｜　v1.0　｜　18001067587　｜　356830175@qq.com",
+        "参赛人 nic-yuan　｜　赛题序号 7　｜　v1.0",
         size=10.5, color=MUTED)
     _tx(s, MARGIN, Inches(6.68), BODY_W, Inches(0.34),
         "可运行作品：https://zhongde-yuntian.onrender.com", size=11, color=BRICK)
@@ -324,10 +324,10 @@ def build() -> Path:
 
     # ---------- 15 团队 ----------
     content(prs, "15 · 团队", "参赛人",
-            ["袁文同　｜　赛题序号 7　｜　版本 v1.0",
+            ["nic-yuan　｜　赛题序号 7　｜　版本 v1.0",
              "承担：需求定义、产品设计、后端工程（领域模型 / 确定性链路 / 合规引擎与自进化）",
              "承担：AI 工程（受限提示词 / 数字白名单）、前端实现、路演陈述",
-             "电话 18001067587　｜　邮箱 356830175@qq.com"],
+             "电话 （公开版已隐去）　｜　邮箱 （公开版已隐去）"],
             note="材料与代码由参赛人独立完成；用到的开源组件与许可已在项目说明书第五章逐条标注。",
             no=16, total=TOTAL)
 

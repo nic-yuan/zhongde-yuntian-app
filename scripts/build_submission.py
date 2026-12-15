@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
 """打包初赛提交材料。
 
-产出目录：C:\\Work\\交付\\海客松-FDE-赛题07-袁文同-v1.0\\
+产出目录：C:\\Work\\交付\\海客松-FDE-赛题07-nic-yuan-v1.0\\
   01-项目说明书.docx / .pdf
   02-路演PPT.pptx / .pdf
   03-部署与访问说明.md
   README-材料清单.txt
-  海客松-FDE-赛题07-袁文同-v1.0.zip
+  海客松-FDE-赛题07-nic-yuan-v1.0.zip
 
 说明书的 PDF 依赖本机 Word（COM）；缺失时跳过 PDF 并在清单里注明。
 """
@@ -23,11 +23,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 MANUAL_MD = ROOT / "docs" / "project-manual.md"
 DECK = ROOT / "ppt" / "zhongde-yuntian-deck-v2.pptx"
-OUT_DIR = Path(r"C:\Work\交付") / "海客松-FDE-赛题07-袁文同-v1.0"
+OUT_DIR = Path(r"C:\Work\交付") / "海客松-FDE-赛题07-nic-yuan-v1.0"
 
-AUTHOR = "袁文同"
-PHONE = "18001067587"
-EMAIL = "356830175@qq.com"
+AUTHOR = "nic-yuan"
+PHONE = "（公开版已隐去）"
+EMAIL = "（公开版已隐去）"
 TOPIC = "7"
 VERSION = "v1.0"
 
